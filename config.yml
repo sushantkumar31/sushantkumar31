@@ -1,0 +1,10 @@
+owner: sushantkumar31
+name: Sushant Kumar Bellana
+specialization: AI & Machine Learning · Software Engineering
+github: https://github.com/sushantkumar31
+linkedin: https://www.linkedin.com/in/sushantkumar-bellana-36746140b/
+exclude: [myAIML, feature-engineering-analyzer]
+featured: 6
+ranking: {depth: 3, functionality: 4, quality: 3, relevance: 2}
+minimum_lines: 60
+practice: '(?i)(?:^|[-_.])(?:practice|tutorials?|exercises?|leetcode|hackerrank|hello-world|sandbox|scratch|assignments?)(?:$|[-_.])'

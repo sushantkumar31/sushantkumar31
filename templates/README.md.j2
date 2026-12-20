@@ -1,0 +1,25 @@
+# {{ c.name }}
+
+**{{ c.specialization }}**
+
+[GitHub]({{ c.github }}) · [LinkedIn]({{ c.linkedin }})
+{% if groups %}
+## Technical skills
+{% for category, items in groups.items() %}
+**{{ category }}**  
+{% for label, icon in items %}{% if icon %}<img src="{{ icon }}" width="18" height="18" alt=""> {% endif %}{{ label }}{% if not loop.last %} · {% endif %}{% endfor %}
+
+{% endfor %}{% endif %}{% if projects %}## Featured projects
+{% for domain, entries in projects.items() %}
+### {{ domain }}
+{% for p in entries %}
+**[{{ p.name }}]({{ c.github }}/{{ p.name }})**  
+{{ p.description }}  
+_{{ p.stack | join(" · ") }}_
+{% endfor %}{% endfor %}{% endif %}{% if distribution %}
+## Programming languages
+
+{{ distribution | join(" · ") }}
+
+<sub>Share of analyzed source bytes across public projects</sub>
+{% endif %}
