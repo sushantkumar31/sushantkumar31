@@ -10,6 +10,14 @@ from scripts import update_profile as u
 
 
 class Profile(unittest.TestCase):
+    def test_language_bar(self):
+        from collections import Counter
+        from xml.etree import ElementTree
+        labels, svg = u.language_chart(Counter(Python=804, JavaScript=196))
+        bars = ElementTree.fromstring(svg).findall("{*}g/{*}rect")
+        self.assertEqual([b.get("width") for b in bars], ["8040", "1960"])
+        self.assertEqual(labels[0][1], "80.4%")
+
     def test_filter_before_download(self):
         def row(name, **kw):
             return dict(dict(name=name, private=False, archived=False, fork=False,
