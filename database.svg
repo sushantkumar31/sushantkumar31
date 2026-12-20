@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<title>Database inspection</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152744"/><stop offset="1" stop-color="#081226"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#235e96"/><stop offset=".52" stop-color="#123458"/><stop offset="1" stop-color="#22758b"/></linearGradient>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#a6d9ff" opacity=".24"/></pattern>
+</defs>
+<rect width="180" height="180" rx="28" fill="url(#bg)"/>
+<rect width="180" height="180" rx="28" fill="url(#dots)"/>
+<g stroke="#7edaff" stroke-width="2.4">
+<path fill="url(#side)" d="M35 49v68a43 15 0 0 0 86 0V49Z"/>
+<path fill="none" d="M35 72a43 15 0 0 0 86 0M35 95a43 15 0 0 0 86 0"/>
+<ellipse cx="78" cy="49" rx="43" ry="15" fill="#2869a3"/>
+<ellipse cx="78" cy="49" rx="30" ry="8" fill="#124770" stroke="none"/>
+</g>
+<g fill="#6bf5cf"><circle cx="48" cy="70" r="3"/><circle cx="48" cy="93" r="3"/><circle cx="48" cy="116" r="3"/></g>
+<g stroke="#6bf5cf" stroke-linecap="round"><path d="m132 128 20 20" stroke-width="11"/><circle cx="112" cy="108" r="29" fill="#0c243a" stroke-width="6"/><path d="m96 109 10 10 21-22" stroke-width="5" fill="none"/></g>
+</svg>

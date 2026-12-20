@@ -251,7 +251,25 @@ def analyze(name, files):
                 score=score, domain=domain, eligible=bool(eligible))
 
 
-def render(records):
+def language_chart(sizes):
+    palette = ["#3588df", "#f5bc42", "#2dc4a0", "#a68aff", "#ed748a", "#5ccde3"]
+    rows, bars = [], []
+    used = 0
+    for i, (lang, count) in enumerate(sorted(sizes.items(), key=lambda pair: (-pair[1], pair[0]))):
+        color = palette[i % len(palette)]
+        left = round(used * 10000 / sizes.total())
+        used += count
+        width = round(used * 10000 / sizes.total()) - left
+        bars.append(f'<rect x="{left}" width="{width}" height="16" fill="{color}"/>')
+        rows.append((lang, f"{count/sizes.total():.1%}", color))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="16" '
+           'viewBox="0 0 10000 16" preserveAspectRatio="none">\n'
+           '<defs><clipPath id="bar"><rect width="10000" height="16" rx="110" ry="8"/></clipPath></defs>\n'
+           '<g clip-path="url(#bar)">\n' + "\n".join(bars) + '\n</g>\n</svg>\n')
+    return rows, svg
+
+
+def render(records, chart=None):
     sizes, skills = Counter(), set()
     projects = defaultdict(list)
     ranked = sorted((r for r in records if not blocked(r["name"]) and r["sizes"]),
@@ -260,16 +278,20 @@ def render(records):
         sizes.update(r["sizes"])
         skills.update(r["skills"])
     for r in [r for r in ranked if r["eligible"]][:C["featured"]]:
-        projects[r["domain"]].append(r)
+        art = "./database.svg" if r["domain"] == "Database engineering" else icon(r["stack"][0])
+        projects[r["domain"]].append(dict(r, art=art))
     groups = {k: [(s, icon(s)) for s in labels if s in skills]
               for k, labels in GROUPS.items() if skills.intersection(labels)}
-    distribution = [f"**{k}** {v/sizes.total():.1%}" for k,v in sorted(
-        sizes.items(), key=lambda pair: (-pair[1], pair[0]))]
+    distribution, svg = language_chart(sizes)
     tpl = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined)
     result = tpl.get_template("README.md.j2").render(c=C, projects=projects,
         groups=groups, distribution=distribution).strip()
     if any(x.lower() in result.lower() for x in C["exclude"]):
         raise ValueError("Excluded content detected")
+    if chart is not None and (not chart.exists() or chart.read_bytes() != svg.encode()):
+        tmp = chart.with_suffix(".svg.tmp")
+        tmp.write_bytes(svg.encode())
+        tmp.replace(chart)
     return START + "\n" + result + "\n" + END
 
 
@@ -282,7 +304,7 @@ def update(path=ROOT / "README.md"):
     else:
         prefix, suffix = old + ("\n\n" if old else ""), "\n"
     records = [analyze(n, sources(n,b)) for n,b in discover()]
-    new = prefix + render(records) + suffix
+    new = prefix + render(records, path.with_name("languages.svg")) + suffix
     if new != old:
         tmp = path.with_suffix(".md.tmp")
         tmp.write_bytes(new.encode())
