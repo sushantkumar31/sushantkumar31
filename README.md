@@ -52,6 +52,6 @@ Benchmarks SQLite workloads and inspects query plans. Compares index choices aga
 
 <h3 align="center">Code by language</h3>
 <p align="center"><img src="./languages.svg" width="720" alt="Language distribution by analyzed source bytes"><br>
-<strong>Python</strong> 80.4% &nbsp; · &nbsp; <strong>JavaScript</strong> 19.6%<br>
+<strong>Python</strong> 83.4% &nbsp; · &nbsp; <strong>JavaScript</strong> 16.6%<br>
 <sub>By source bytes across eligible public projects</sub></p>
 <!-- profile:end -->
