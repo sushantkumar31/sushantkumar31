@@ -20,6 +20,23 @@ Benchmarks SQLite workloads and inspects query plans. Compares index choices aga
 </tr>
 </table>
 
+<p align="center"><sub><b>MACHINE LEARNING</b></sub></p>
+
+<table align="center">
+<tr>
+<td align="center" width="22%"><a href="https://github.com/sushantkumar31/CausalOps"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" width="144" alt="Machine learning"></a></td>
+<td width="78%">
+
+### **[CausalOps](https://github.com/sushantkumar31/CausalOps)** ↗
+
+Trains models. Runs predictions.
+
+<sub>Python &nbsp; · &nbsp; SQLite &nbsp; · &nbsp; FastAPI &nbsp; · &nbsp; GitHub Actions &nbsp; · &nbsp; SQL &nbsp; · &nbsp; scikit-learn</sub>
+
+</td>
+</tr>
+</table>
+
 
 <h3 align="center">Toolbox</h3>
 
@@ -30,9 +47,22 @@ Benchmarks SQLite workloads and inspects query plans. Compares index choices aga
 <sub>JavaScript · Python · SQL</sub>
 </td>
 <td align="center" width="360">
+<sub><b>ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING</b></sub><br><br>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/scikitlearn/scikitlearn-original.svg" width="38" height="38" alt="scikit-learn" title="scikit-learn"><br>
+<sub>scikit-learn</sub>
+</td>
+</tr></table>
+
+<table align="center"><tr>
+<td align="center" width="360">
 <sub><b>SOFTWARE ENGINEERING</b></sub><br><br>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/pytest/pytest-original.svg" width="38" height="38" alt="pytest" title="pytest"><br>
 <sub>pytest</sub>
+</td>
+<td align="center" width="360">
+<sub><b>BACKEND &amp; APIS</b></sub><br><br>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fastapi/fastapi-original.svg" width="38" height="38" alt="FastAPI" title="FastAPI"><br>
+<sub>FastAPI</sub>
 </td>
 </tr></table>
 
@@ -52,6 +82,6 @@ Benchmarks SQLite workloads and inspects query plans. Compares index choices aga
 
 <h3 align="center">Code by language</h3>
 <p align="center"><img src="./languages.svg" width="720" alt="Language distribution by analyzed source bytes"><br>
-<strong>Python</strong> 83.4% &nbsp; · &nbsp; <strong>JavaScript</strong> 16.6%<br>
+<strong>Python</strong> 91.9% &nbsp; · &nbsp; <strong>JavaScript</strong> 8.1%<br>
 <sub>By source bytes across eligible public projects</sub></p>
 <!-- profile:end -->

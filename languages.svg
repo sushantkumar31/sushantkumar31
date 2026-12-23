@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="16" viewBox="0 0 10000 16" preserveAspectRatio="none">
 <defs><clipPath id="bar"><rect width="10000" height="16" rx="110" ry="8"/></clipPath></defs>
 <g clip-path="url(#bar)">
-<rect x="0" width="8345" height="16" fill="#3588df"/>
-<rect x="8345" width="1655" height="16" fill="#f5bc42"/>
+<rect x="0" width="9188" height="16" fill="#3588df"/>
+<rect x="9188" width="812" height="16" fill="#f5bc42"/>
 </g>
 </svg>
