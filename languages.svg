@@ -1,8 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="16" viewBox="0 0 10000 16" preserveAspectRatio="none">
-<defs><clipPath id="bar"><rect width="10000" height="16" rx="110" ry="8"/></clipPath></defs>
-<g clip-path="url(#bar)">
-<rect x="0" width="9101" height="16" fill="#3588df"/>
-<rect x="9101" width="889" height="16" fill="#f5bc42"/>
-<rect x="9990" width="10" height="16" fill="#2dc4a0"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="192" viewBox="0 0 900 192">
+<rect width="900" height="192" rx="18" fill="#101c30"/>
+<g font-family="Arial,sans-serif" fill="#f1f5ff">
+<text x="34" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">PROJECTS ANALYZED</text>
+<text x="34" y="84" font-size="38" font-weight="700">03</text>
+<text x="324" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">LANGUAGES</text>
+<text x="324" y="84" font-size="38" font-weight="700">03</text>
+<text x="614" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">TOOLS & LANGUAGES</text>
+<text x="614" y="84" font-size="38" font-weight="700">14</text>
+<rect x="34.00" y="111" width="769.60" height="12" fill="#3588df"/>
+<circle cx="40" cy="156" r="6" fill="#3588df"/>
+<text x="54" y="162" font-size="16">Python  92.5%</text>
+<rect x="803.60" y="111" width="61.57" height="12" fill="#f5bc42"/>
+<circle cx="250" cy="156" r="6" fill="#f5bc42"/>
+<text x="264" y="162" font-size="16">JavaScript  7.4%</text>
+<rect x="865.17" y="111" width="0.83" height="12" fill="#2dc4a0"/>
+<circle cx="460" cy="156" r="6" fill="#2dc4a0"/>
+<text x="474" y="162" font-size="16">Bash  0.1%</text>
+</g></svg>
