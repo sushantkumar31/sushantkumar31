@@ -1,19 +1,24 @@
 # {{ c.name }}
 
-{{ c.specialization | e }} · [LinkedIn]({{ c.linkedin }})
+{{ c.specialization | e }} · [LinkedIn ↗]({{ c.linkedin }})
 
+{% if distribution %}
+![Source language breakdown](./languages.svg)
+
+<sub>{% for label, share, color in distribution %}**{{ label }}** {{ share }}{% if not loop.last %} &nbsp; · &nbsp; {% endif %}{% endfor %} · by source bytes</sub>
+{% endif %}
+{% if projects %}
 ## Selected projects
 
-{% set summaries = {"QueryLens":"Benchmarks SQLite workloads and compares index choices against storage and write limits.","CausalOps":"Traces HTTP requests across services, ranks likely causes of failures, and asks for approval before recovery.","CodeMedic":"Reproduces failing Python tests, ranks suspicious lines, and verifies proposed fixes in fresh snapshots."} %}
-{% for name, summary in summaries.items() %}
-- **[{{ name }}]({{ c.github }}/{{ name }})** — {{ summary }}
-{% endfor %}
-{% for entries in projects.values() %}{% for p in entries if p.name not in summaries %}
-- **[{{ p.name }}]({{ c.github }}/{{ p.name }})** — {{ p.description }}
-{% endfor %}{% endfor %}
+| Project | What it does |
+| :--- | :--- |
+{% for entries in projects.values() %}{% for p in entries %}| **[{{ p.name }}]({{ c.github }}/{{ p.name }})** | {{ p.description }}<br><sub>{{ p.stack[:4] | join(" · ") }}</sub> |
+{% endfor %}{% endfor %}{% endif %}
 {% if groups %}
 ## Toolbox
 
-{% for category, items in groups.items() %}
-- **{{ category | e }}** · {{ items | map(attribute=0) | join(' · ') }}
+| Area | Tools |
+| :--- | :--- |
+{% for category, items in groups.items() %}| {{ category | e }} | {{ items | map(attribute=0) | join(' · ') }} |
 {% endfor %}{% endif %}
+
