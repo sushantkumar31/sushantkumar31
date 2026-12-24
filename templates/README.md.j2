@@ -1,38 +1,19 @@
-<h1 align="center">{{ c.name }}</h1>
-<p align="center">{{ c.specialization | e }}<br><br>
-<a href="{{ c.github }}">GitHub</a> &nbsp; / &nbsp; <a href="{{ c.linkedin }}">LinkedIn ↗</a></p>
-{% for domain, entries in projects.items() %}
-<p align="center"><sub><b>{{ domain | upper | e }}</b></sub></p>
+# {{ c.name }}
 
-<table align="center">
-{% for p in entries %}<tr>
-<td align="center" width="22%"><a href="{{ c.github }}/{{ p.name }}"><img src="{{ p.art }}" width="144" alt="{{ domain | e }}"></a></td>
-<td width="78%">
+{{ c.specialization | e }} · [LinkedIn]({{ c.linkedin }})
 
-### **[{{ p.name }}]({{ c.github }}/{{ p.name }})** ↗
+## Selected projects
 
-{{ p.description }}
-
-<sub>{{ p.stack | join(" &nbsp; · &nbsp; ") }}</sub>
-
-</td>
-</tr>
-{% endfor %}</table>
+{% set summaries = {"QueryLens":"Benchmarks SQLite workloads and compares index choices against storage and write limits.","CausalOps":"Traces HTTP requests across services, ranks likely causes of failures, and asks for approval before recovery.","CodeMedic":"Reproduces failing Python tests, ranks suspicious lines, and verifies proposed fixes in fresh snapshots."} %}
+{% for name, summary in summaries.items() %}
+- **[{{ name }}]({{ c.github }}/{{ name }})** — {{ summary }}
 {% endfor %}
+{% for entries in projects.values() %}{% for p in entries if p.name not in summaries %}
+- **[{{ p.name }}]({{ c.github }}/{{ p.name }})** — {{ p.description }}
+{% endfor %}{% endfor %}
 {% if groups %}
-<h3 align="center">Toolbox</h3>
-{% for row in groups.items() | list | batch(2) %}
-<table align="center"><tr>
-{% for category, items in row %}<td align="center" width="360">
-<sub><b>{{ category | upper | e }}</b></sub><br><br>
-{% for label, icon in items %}<img src="{{ icon }}" width="38" height="38" alt="{{ label }}" title="{{ label }}">{% if not loop.last %} &nbsp; {% endif %}{% endfor %}<br>
-<sub>{{ items | map(attribute=0) | join(" · ") }}</sub>
-</td>
-{% endfor %}</tr></table>
+## Toolbox
+
+{% for category, items in groups.items() %}
+- **{{ category | e }}** · {{ items | map(attribute=0) | join(' · ') }}
 {% endfor %}{% endif %}
-{% if distribution %}
-<h3 align="center">Code by language</h3>
-<p align="center"><img src="./languages.svg" width="720" alt="Language distribution by analyzed source bytes"><br>
-{% for label, share, color in distribution %}<strong>{{ label }}</strong> {{ share }}{% if not loop.last %} &nbsp; · &nbsp; {% endif %}{% endfor %}<br>
-<sub>By source bytes across eligible public projects</sub></p>
-{% endif %}
