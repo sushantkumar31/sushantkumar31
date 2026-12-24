@@ -90,6 +90,9 @@ def blocked(name):
     return name.casefold() in {s.casefold() for s in [C["owner"], *C["exclude"]]}
 
 
+SUMMARIES = {}
+
+
 def discover():
     owner = C["owner"]
     seen = set()
@@ -108,6 +111,9 @@ def discover():
             if not row["size"] or not re.fullmatch(r"[\w.-]+", name) or name in (".", ".."):
                 continue
             seen.add(name)
+            summary = " ".join((row.get("description") or "").split())
+            if summary and not any(x.lower() in summary.lower() for x in C["exclude"]):
+                SUMMARIES[name] = re.sub(r"([^\w .,;:!?/+()-])", r"\\\1", summary[:200])
             yield name, row["default_branch"]
         if len(rows) < 100:
             return
@@ -247,7 +253,7 @@ def analyze(name, files):
             desc = f"Defines {units} functions or types across {len(code)} implementation file{'s' if len(code)!=1 else ''}."
     eligible = (lines >= C["minimum_lines"] and (features or units >= 3 or len(code) >= 3)
                 and not re.search(C["practice"], name))
-    return dict(name=name, sizes=sizes, skills=skills, stack=stack[:6], description=desc,
+    return dict(name=name, sizes=sizes, skills=skills, stack=stack[:6], description=SUMMARIES.get(name, desc),
                 score=score, domain=domain, eligible=bool(eligible))
 
 
@@ -269,6 +275,26 @@ def language_chart(sizes):
     return rows, svg
 
 
+def dashboard(rows, count, skills):
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="192" viewBox="0 0 900 192">',
+             '<rect width="900" height="192" rx="18" fill="#101c30"/>',
+             '<g font-family="Arial,sans-serif" fill="#f1f5ff">']
+    for i, (label, value) in enumerate([("PROJECTS ANALYZED", count), ("LANGUAGES", len(rows)), ("TOOLS & LANGUAGES", skills)]):
+        x = 34 + 290*i
+        parts.append(f'<text x="{x}" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">{label}</text>')
+        parts.append(f'<text x="{x}" y="84" font-size="38" font-weight="700">{value:02}</text>')
+    x = 34
+    for i, (label, share, color) in enumerate(rows):
+        w = float(share[:-1])*8.32
+        parts.append(f'<rect x="{x:.2f}" y="111" width="{w:.2f}" height="12" fill="{color}"/>')
+        x += w
+        if i < 4:
+            left = 34 + 210*i
+            parts.append(f'<circle cx="{left+6}" cy="156" r="6" fill="{color}"/>')
+            parts.append(f'<text x="{left+20}" y="162" font-size="16">{label}  {share}</text>')
+    return "\n".join(parts + ["</g></svg>"])
+
+
 def render(records, chart=None):
     sizes, skills = Counter(), set()
     projects = defaultdict(list)
@@ -279,10 +305,11 @@ def render(records, chart=None):
         skills.update(r["skills"])
     for r in [r for r in ranked if r["eligible"]][:C["featured"]]:
         art = "./database.svg" if r["domain"] == "Database engineering" else icon(r["stack"][0])
-        projects[r["domain"]].append(dict(r, art=art))
+        projects["Selected"].append(dict(r, art=art))
     groups = {k: [(s, icon(s)) for s in labels if s in skills]
               for k, labels in GROUPS.items() if skills.intersection(labels)}
     distribution, svg = language_chart(sizes)
+    svg = dashboard(distribution, len(ranked), len(skills))
     tpl = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined)
     result = tpl.get_template("README.md.j2").render(c=C, projects=projects,
         groups=groups, distribution=distribution).strip()
@@ -313,3 +340,4 @@ def update(path=ROOT / "README.md"):
 
 if __name__ == "__main__":
     update()
+
