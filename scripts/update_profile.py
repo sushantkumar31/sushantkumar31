@@ -279,7 +279,7 @@ def dashboard(rows, count, skills):
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="192" viewBox="0 0 900 192">',
              '<rect width="900" height="192" rx="18" fill="#101c30"/>',
              '<g font-family="Arial,sans-serif" fill="#f1f5ff">']
-    for i, (label, value) in enumerate([("PROJECTS ANALYZED", count), ("LANGUAGES", len(rows)), ("TOOLS & LANGUAGES", skills)]):
+    for i, (label, value) in enumerate([("PROJECTS ANALYZED", count), ("LANGUAGES", len(rows)), ("TOOLS &amp; LANGUAGES", skills)]):
         x = 34 + 290*i
         parts.append(f'<text x="{x}" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">{label}</text>')
         parts.append(f'<text x="{x}" y="84" font-size="38" font-weight="700">{value:02}</text>')
@@ -310,6 +310,8 @@ def render(records, chart=None):
               for k, labels in GROUPS.items() if skills.intersection(labels)}
     distribution, svg = language_chart(sizes)
     svg = dashboard(distribution, len(ranked), len(skills))
+    from xml.etree import ElementTree
+    ElementTree.fromstring(svg)
     tpl = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined)
     result = tpl.get_template("README.md.j2").render(c=C, projects=projects,
         groups=groups, distribution=distribution).strip()
