@@ -1,7 +1,7 @@
 <!-- profile:start -->
 # Sushant Kumar Bellana
 
-AI &amp; Machine Learning · Software Engineering · [LinkedIn ↗](https://www.linkedin.com/in/sushant-kumar-bellana-36746140b/)
+AI &amp; Machine Learning · Software Engineering · [LinkedIn ↗](https://www.linkedin.com/in/sushantkumar-bellana-36746140b/)
 
 
 ![Source language breakdown](./languages.svg)
