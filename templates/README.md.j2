@@ -1,24 +1,23 @@
-# {{ c.name }}
+<h2 align="center">{{ c.name }}</h2>
+<p align="center">{{ c.specialization | e }}<br>
+<sub><a href="{{ c.github }}">GitHub</a> &nbsp; / &nbsp; <a href="{{ c.linkedin }}">LinkedIn ↗</a></sub></p>
 
-{{ c.specialization | e }} · [LinkedIn ↗]({{ c.linkedin }})
+{% set marks = {'QueryLens':'query','CausalOps':'trace','CodeMedic':'repair'} %}
+{% for entries in projects.values() %}{% for p in entries %}
+<img align="left" width="64" alt="" src="{{ './marks/' ~ marks[p.name] ~ '.svg' if p.name in marks else p.art }}">
 
-{% if distribution %}
-![Source language breakdown](./languages.svg)
+**[{{ p.name }}]({{ c.github }}/{{ p.name }})** ↗<br>
+{% if p.name == 'QueryLens' and 'index recommendations' in p.description %}Benchmarks SQLite queries and checks index gains against storage and write costs.{% elif p.name == 'CausalOps' and 'root cause' in p.description %}Traces service failures, ranks likely causes and requires approval for recovery.{% elif p.name == 'CodeMedic' and 'failing Python tests' in p.description %}Reproduces Python test failures and verifies fixes in fresh snapshots.{% else %}{{ p.description | e }}{% endif %}<br>
+<sub>{{ p.stack[:4] | join(" · ") }}</sub>
 
-<sub>{% for label, share, color in distribution %}**{{ label }}** {{ share }}{% if not loop.last %} &nbsp; · &nbsp; {% endif %}{% endfor %} · by source bytes</sub>
-{% endif %}
-{% if projects %}
-## Selected projects
-
-| Project | What it does |
-| :--- | :--- |
-{% for entries in projects.values() %}{% for p in entries %}| **[{{ p.name }}]({{ c.github }}/{{ p.name }})** | {{ p.description }}<br><sub>{{ p.stack[:4] | join(" · ") }}</sub> |
-{% endfor %}{% endfor %}{% endif %}
+<br clear="left">
+{% endfor %}{% endfor %}
 {% if groups %}
-## Toolbox
-
-| Area | Tools |
-| :--- | :--- |
-{% for category, items in groups.items() %}| {{ category | e }} | {{ items | map(attribute=0) | join(' · ') }} |
-{% endfor %}{% endif %}
-
+<p align="center">
+{% for category, items in groups.items() %}{% for label, url in items %}<img width="28" height="28" src="{{ url }}" alt="{{ label }}" title="{{ category | e }} · {{ label }}"> {% endfor %}&nbsp;
+{% endfor %}</p>
+{% endif %}
+{% if distribution %}
+<p align="center"><img src="./languages.svg" width="640" alt="Language share by source bytes"><br>
+<sub>{% for label, share, color in distribution %}{{ label }} {{ share }}{% if not loop.last %} &nbsp; · &nbsp; {% endif %}{% endfor %} by source bytes</sub></p>
+{% endif %}
