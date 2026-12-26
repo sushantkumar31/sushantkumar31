@@ -275,26 +275,6 @@ def language_chart(sizes):
     return rows, svg
 
 
-def dashboard(rows, count, skills):
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="192" viewBox="0 0 900 192">',
-             '<rect width="900" height="192" rx="18" fill="#101c30"/>',
-             '<g font-family="Arial,sans-serif" fill="#f1f5ff">']
-    for i, (label, value) in enumerate([("PROJECTS ANALYZED", count), ("LANGUAGES", len(rows)), ("TOOLS &amp; LANGUAGES", skills)]):
-        x = 34 + 290*i
-        parts.append(f'<text x="{x}" y="38" fill="#88decc" font-size="14" letter-spacing="1.5">{label}</text>')
-        parts.append(f'<text x="{x}" y="84" font-size="38" font-weight="700">{value:02}</text>')
-    x = 34
-    for i, (label, share, color) in enumerate(rows):
-        w = float(share[:-1])*8.32
-        parts.append(f'<rect x="{x:.2f}" y="111" width="{w:.2f}" height="12" fill="{color}"/>')
-        x += w
-        if i < 4:
-            left = 34 + 210*i
-            parts.append(f'<circle cx="{left+6}" cy="156" r="6" fill="{color}"/>')
-            parts.append(f'<text x="{left+20}" y="162" font-size="16">{label}  {share}</text>')
-    return "\n".join(parts + ["</g></svg>"])
-
-
 def render(records, chart=None):
     sizes, skills = Counter(), set()
     projects = defaultdict(list)
@@ -309,7 +289,6 @@ def render(records, chart=None):
     groups = {k: [(s, icon(s)) for s in labels if s in skills]
               for k, labels in GROUPS.items() if skills.intersection(labels)}
     distribution, svg = language_chart(sizes)
-    svg = dashboard(distribution, len(ranked), len(skills))
     from xml.etree import ElementTree
     ElementTree.fromstring(svg)
     tpl = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined)
@@ -342,4 +321,3 @@ def update(path=ROOT / "README.md"):
 
 if __name__ == "__main__":
     update()
-
